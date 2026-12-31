@@ -4,8 +4,8 @@
   "description": "Log your training, grow your pixel hero.",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#161222",
-  "theme_color": "#161222",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
   "icons": [
     {
       "src": "icon-180.png",

@@ -19,13 +19,13 @@
     function showCode(c) {
       const wrap = document.createElement('div');
       wrap.id = 'tt-strava';
-      wrap.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:1000;background:#2b1a12;color:#f6e7c1;' +
+      wrap.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:1000;background:#09090b;color:#f5f5f7;' +
         'font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:22px;';
       const card = document.createElement('div');
       card.style.cssText = 'max-width:380px;width:100%;text-align:center;';
       const h = document.createElement('div');
       h.textContent = 'STRAVA SIGN-IN';
-      h.style.cssText = 'font-weight:800;letter-spacing:2px;color:#ffc94a;margin-bottom:10px;';
+      h.style.cssText = 'font-weight:700;font-size:22px;color:#f5f5f7;margin-bottom:10px;';
       const p = document.createElement('div');
       p.textContent = 'One more step. Copy this code, go back to Tiny Titan where you tapped Connect, and paste it there under "Came back with a code?".';
       p.style.cssText = 'margin-bottom:14px;';
@@ -34,12 +34,12 @@
       box.readOnly = true;
       box.value = c;
       box.id = 'tt-strava-code';
-      box.style.cssText = 'width:100%;box-sizing:border-box;font:15px monospace;padding:12px;border:2px solid #7d4322;border-radius:4px;background:#1c110b;color:#f6e7c1;text-align:center;margin-bottom:12px;';
+      box.style.cssText = 'width:100%;box-sizing:border-box;font:15px monospace;padding:12px;border:0;border-radius:14px;background:#232329;color:#f5f5f7;text-align:center;margin-bottom:12px;';
       const copy = document.createElement('button');
       copy.type = 'button';
       copy.id = 'tt-strava-copy';
       copy.textContent = 'Copy code';
-      copy.style.cssText = 'width:100%;font:700 17px inherit;padding:13px;border:0;border-radius:4px;background:#4caf50;color:#fff;margin-bottom:12px;';
+      copy.style.cssText = 'width:100%;font:700 17px inherit;padding:13px;border:0;border-radius:26px;background:#34d97b;color:#06170d;margin-bottom:12px;';
       copy.addEventListener('click', function () {
         const done = function () { copy.textContent = 'Copied. Now paste it in Tiny Titan.'; };
         const byHand = function () { try { box.focus(); box.select(); document.execCommand('copy'); done(); } catch (e) { box.select(); } };
@@ -52,7 +52,7 @@
       close.type = 'button';
       close.id = 'tt-strava-close';
       close.textContent = 'Close';
-      close.style.cssText = 'font:14px inherit;padding:8px 18px;border:1px solid #7d4322;border-radius:4px;background:transparent;color:#f6e7c1;';
+      close.style.cssText = 'font:14px inherit;padding:8px 18px;border:0;border-radius:20px;background:#313139;color:#f5f5f7;';
       close.addEventListener('click', function () { wrap.remove(); });
       card.appendChild(h); card.appendChild(p); card.appendChild(box); card.appendChild(copy); card.appendChild(note); card.appendChild(close);
       wrap.appendChild(card);
@@ -767,23 +767,23 @@
     const s = document.createElement('style');
     s.id = 'tt-cam-style';
     s.textContent = [
-      '#tt-cam{position:fixed;inset:0;z-index:20;background:#120c09;display:flex;flex-direction:column;align-items:center;',
-      'font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color:#fff6ea;touch-action:manipulation;',
+      '#tt-cam{position:fixed;inset:0;z-index:20;background:#09090b;display:flex;flex-direction:column;align-items:center;',
+      'font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color:#f5f5f7;touch-action:manipulation;',
       'padding:calc(env(safe-area-inset-top) + 6px) 0 calc(env(safe-area-inset-bottom) + 8px) 0;box-sizing:border-box;-webkit-user-select:none;user-select:none}',
       '#tt-cam .top{width:100%;display:flex;align-items:center;gap:8px;padding:4px 12px 8px;box-sizing:border-box}',
       '#tt-cam .top b{flex:1;font-size:17px}',
-      '#tt-cam .box{position:relative;overflow:hidden;background:#2b1a12;border:2px solid #6b4a2f;border-radius:6px;flex:none}',
+      '#tt-cam .box{position:relative;overflow:hidden;background:#18181c;border-radius:20px;flex:none}',
       '#tt-cam video,#tt-cam img.g{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
       '#tt-cam img.g{pointer-events:none;transform-origin:50% 50%}',
       '#tt-cam svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}',
       '#tt-cam .say{min-height:20px;font-size:14px;text-align:center;padding:8px 14px 0;line-height:1.3;max-width:520px}',
       '#tt-cam .row{display:flex;gap:10px;align-items:center;justify-content:center;width:100%;padding:8px 12px 0;box-sizing:border-box}',
-      '#tt-cam button{font:inherit;font-size:15px;font-weight:700;color:#fff6ea;background:#5a3b26;border:2px solid #1c120c;border-radius:8px;padding:10px 12px;min-width:64px}',
-      '#tt-cam button.on{background:#2f7d4a}',
-      '#tt-cam button.shot{width:74px;height:74px;border-radius:50%;background:#fff6ea;border:5px solid #5a3b26;padding:0;min-width:0}',
-      '#tt-cam button.shot:active{background:#ffc23d}',
+      '#tt-cam button{font:inherit;font-size:15px;font-weight:700;color:#f5f5f7;background:#313139;border:0;border-radius:22px;padding:11px 14px;min-width:64px}',
+      '#tt-cam button.on{background:#34d97b;color:#06170d}',
+      '#tt-cam button.shot{width:74px;height:74px;border-radius:50%;background:#fff;border:5px solid #313139;background-clip:padding-box;padding:0;min-width:0}',
+      '#tt-cam button.shot:active{background:#d8d8e0}',
       '#tt-cam .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px;font-weight:800;',
-      'color:#fff6ea;text-shadow:0 4px 0 #1c120c;pointer-events:none}',
+      'color:#fff;text-shadow:0 4px 18px rgba(0,0,0,0.7);pointer-events:none}',
       '#tt-cam .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}',
     ].join('');
     document.head.appendChild(s);
